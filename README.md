@@ -1,13 +1,12 @@
 # 🧬 Pharmacokinetics-Compartment-Lab
 
-Live Demo: https://amurlaniakea.github.io/Pharmacokinetics-Compartment-Lab/
-
-Topics: `pharmacokinetics`, `pharmacology`, `nursing-education`, `clinical-practice`, `canvas-simulation`
 ### Enfermería, Farmacología y Práctica Clínica · Modelos de Distribución de Fármacos
 
 ![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero%20(Vanilla%20HTML5%2FCSS3%2FJS)-00f3ff?style=for-the-badge)
 ![Languages](https://img.shields.io/badge/i18n-ES%20%7C%20FR%20%7C%20EN-00ff9d?style=for-the-badge)
 ![GitHub Pages Ready](https://img.shields.io/badge/GitHub%20Pages-Ready-ff007f?style=for-the-badge)
+
+**Demo en vivo / Live Demo / Démo en direct:** https://amurlaniakea.github.io/Pharmacokinetics-Compartment-Lab/
 
 **Pharmacokinetics-Compartment-Lab** es un simulador interactivo de código abierto diseñado para la docencia universitaria en **Enfermería, Medicina, Farmacia y Ciencias Biomédicas**. Permite visualizar en tiempo real cómo se distribuyen, equilibran y eliminan los fármacos en modelos de **uno y dos compartimentos** sin recurrir a software propietario complejo.
 
