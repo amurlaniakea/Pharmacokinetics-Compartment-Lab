@@ -1,0 +1,2393 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later | Copyright (C) 2026 Pedro Sordo Martínez <amurlaniakea@gmail.com> -->
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pharmacokinetics-Compartment-Lab | Enfermería, Farmacología y Práctica Clínica</title>
+  <style>
+    /* ==========================================================================
+       HIGH-FIDELITY DARK MODE & MONOSPACE DESIGN SYSTEM (ZERO DEPENDENCIES)
+       ========================================================================== */
+    :root {
+      --bg-obsidian: #070b11;
+      --bg-slate-900: #0c121c;
+      --bg-slate-800: #131c2b;
+      --bg-slate-700: #1b283d;
+      --border-subtle: rgba(0, 243, 255, 0.16);
+      --border-strong: rgba(0, 243, 255, 0.38);
+
+      --neon-cyan: #00f3ff;
+      --neon-cyan-dim: rgba(0, 243, 255, 0.14);
+      --neon-magenta: #ff007f;
+      --neon-magenta-dim: rgba(255, 0, 127, 0.14);
+      --neon-emerald: #00ff9d;
+      --neon-emerald-dim: rgba(0, 255, 157, 0.14);
+      --neon-amber: #ffb700;
+      --neon-amber-dim: rgba(255, 183, 0, 0.14);
+      --neon-violet: #a855f7;
+
+      --text-primary: #e6f1ff;
+      --text-secondary: #8ea4c8;
+      --text-muted: #566b8f;
+
+      --font-mono: 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+      --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      background-color: var(--bg-obsidian);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 1.5;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(0, 243, 255, 0.05) 0%, transparent 45%),
+        radial-gradient(circle at 85% 90%, rgba(255, 0, 127, 0.04) 0%, transparent 45%);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-obsidian);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--bg-slate-700);
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--neon-cyan);
+    }
+
+    /* ==========================================================================
+       HEADER & TOP BAR
+       ========================================================================== */
+    header {
+      background: rgba(12, 18, 28, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 0.85rem 1.5rem;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, rgba(0, 243, 255, 0.2), rgba(255, 0, 127, 0.2));
+      border: 1px solid var(--neon-cyan);
+      box-shadow: 0 0 14px rgba(0, 243, 255, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-titles h1 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--text-primary);
+      text-shadow: 0 0 10px rgba(0, 243, 255, 0.35);
+    }
+
+    .brand-titles .subtitle {
+      font-size: 0.72rem;
+      color: var(--neon-cyan);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    /* Language Selector Pill */
+    .lang-switcher {
+      display: inline-flex;
+      background: var(--bg-slate-800);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.35rem 0.65rem;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lang-btn:hover {
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .lang-btn.active {
+      background: var(--neon-cyan-dim);
+      color: var(--neon-cyan);
+      border: 1px solid rgba(0, 243, 255, 0.45);
+      box-shadow: 0 0 10px rgba(0, 243, 255, 0.25);
+    }
+
+    .didactic-toggle-btn {
+      background: var(--bg-slate-800);
+      border: 1px solid var(--border-strong);
+      color: var(--neon-emerald);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.45rem 0.85rem;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: all 0.2s ease;
+    }
+
+    .didactic-toggle-btn:hover {
+      background: var(--neon-emerald-dim);
+      box-shadow: 0 0 12px rgba(0, 255, 157, 0.25);
+    }
+
+    /* ==========================================================================
+       MAIN LAYOUT GRID
+       ========================================================================== */
+    .app-container {
+      max-width: 1600px;
+      margin: 0 auto;
+      padding: 1.25rem;
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 1.25rem;
+    }
+
+    @media (max-width: 1120px) {
+      .app-container {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ==========================================================================
+       PANELS & CARDS
+       ========================================================================== */
+    .panel {
+      background: var(--bg-slate-900);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 1.15rem;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .panel-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--neon-cyan);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .panel-title .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--neon-cyan);
+      box-shadow: 0 0 8px var(--neon-cyan);
+    }
+
+    /* ==========================================================================
+       LEFT SIDEBAR: CONTROLS & CLINICAL PARAMETERS
+       ========================================================================== */
+    .controls-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+
+    /* Segmented Toggle Controls */
+    .segmented-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.45rem;
+      background: var(--bg-obsidian);
+      padding: 4px;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .segmented-group.three-col {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .seg-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.5rem 0.4rem;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: center;
+    }
+
+    .seg-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .seg-btn.active {
+      background: var(--bg-slate-800);
+      color: var(--neon-cyan);
+      border-color: rgba(0, 243, 255, 0.45);
+      box-shadow: 0 0 12px rgba(0, 243, 255, 0.18);
+    }
+
+    /* Clinical Presets */
+    .preset-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+    }
+
+    .preset-btn {
+      background: var(--bg-slate-800);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius-md);
+      padding: 0.55rem 0.65rem;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: var(--font-mono);
+    }
+
+    .preset-btn:hover {
+      border-color: var(--neon-cyan);
+      background: rgba(0, 243, 255, 0.06);
+    }
+
+    .preset-btn .preset-name {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .preset-btn .preset-tag {
+      display: block;
+      font-size: 0.65rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    /* Action Buttons (Inject, Infusion, Pause, Reset) */
+    .action-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.6rem;
+    }
+
+    .btn-primary-inject {
+      grid-column: span 2;
+      background: linear-gradient(90deg, rgba(0, 243, 255, 0.18), rgba(0, 255, 157, 0.18));
+      border: 1px solid var(--neon-cyan);
+      color: var(--neon-cyan);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      box-shadow: 0 0 16px rgba(0, 243, 255, 0.22);
+      transition: all 0.18s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      text-transform: uppercase;
+    }
+
+    .btn-primary-inject:hover {
+      background: linear-gradient(90deg, rgba(0, 243, 255, 0.3), rgba(0, 255, 157, 0.3));
+      box-shadow: 0 0 24px rgba(0, 243, 255, 0.42);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary-inject:active {
+      transform: scale(0.98);
+    }
+
+    .btn-infusion-active {
+      background: linear-gradient(90deg, rgba(255, 0, 127, 0.25), rgba(255, 183, 0, 0.25)) !important;
+      border-color: var(--neon-magenta) !important;
+      color: var(--neon-magenta) !important;
+      box-shadow: 0 0 20px rgba(255, 0, 127, 0.35) !important;
+    }
+
+    .btn-secondary {
+      background: var(--bg-slate-800);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.55rem 0.75rem;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--neon-amber);
+      color: var(--neon-amber);
+    }
+
+    /* Sliders */
+    .slider-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .slider-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .slider-item.hidden {
+      display: none;
+    }
+
+    .slider-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.74rem;
+    }
+
+    .slider-label-row label {
+      color: var(--text-secondary);
+    }
+
+    .slider-val {
+      color: var(--neon-cyan);
+      font-weight: 700;
+      background: var(--bg-obsidian);
+      padding: 1px 6px;
+      border-radius: 4px;
+      border: 1px solid rgba(0, 243, 255, 0.2);
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 5px;
+      background: var(--bg-obsidian);
+      border-radius: 4px;
+      outline: none;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--neon-cyan);
+      cursor: pointer;
+      box-shadow: 0 0 10px var(--neon-cyan);
+      border: 2px solid var(--bg-obsidian);
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--neon-cyan);
+      cursor: pointer;
+      box-shadow: 0 0 10px var(--neon-cyan);
+      border: 2px solid var(--bg-obsidian);
+    }
+
+    /* ==========================================================================
+       RIGHT WORKSPACE: TELEMETRY, COMPARTMENT CANVAS & PK CURVE
+       ========================================================================== */
+    .workspace-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    /* Live Telemetry Strip */
+    .telemetry-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 0.75rem;
+    }
+
+    @media (max-width: 1350px) {
+      .telemetry-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .telemetry-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .metric-card {
+      background: var(--bg-slate-900);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 0.75rem 0.85rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .metric-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 3px;
+      height: 100%;
+      background: var(--neon-cyan);
+      box-shadow: 0 0 8px var(--neon-cyan);
+    }
+
+    .metric-card.magenta::before {
+      background: var(--neon-magenta);
+      box-shadow: 0 0 8px var(--neon-magenta);
+    }
+
+    .metric-card.emerald::before {
+      background: var(--neon-emerald);
+      box-shadow: 0 0 8px var(--neon-emerald);
+    }
+
+    .metric-card.amber::before {
+      background: var(--neon-amber);
+      box-shadow: 0 0 8px var(--neon-amber);
+    }
+
+    .metric-title {
+      font-size: 0.68rem;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .metric-value {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin: 0.25rem 0;
+    }
+
+    .metric-sub {
+      font-size: 0.66rem;
+      color: var(--text-muted);
+    }
+
+    /* Status Badge */
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .status-sub {
+      background: rgba(142, 164, 200, 0.14);
+      color: var(--text-secondary);
+      border: 1px solid rgba(142, 164, 200, 0.3);
+    }
+
+    .status-therapeutic {
+      background: var(--neon-emerald-dim);
+      color: var(--neon-emerald);
+      border: 1px solid rgba(0, 255, 157, 0.45);
+      box-shadow: 0 0 12px rgba(0, 255, 157, 0.25);
+    }
+
+    .status-toxic {
+      background: var(--neon-magenta-dim);
+      color: var(--neon-magenta);
+      border: 1px solid rgba(255, 0, 127, 0.55);
+      box-shadow: 0 0 14px rgba(255, 0, 127, 0.35);
+      animation: pulseWarn 1.2s infinite alternate;
+    }
+
+    @keyframes pulseWarn {
+      from { opacity: 0.82; }
+      to { opacity: 1; }
+    }
+
+    /* Visual Canvases Container */
+    .visuals-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 1.25rem;
+    }
+
+    @media (max-width: 960px) {
+      .visuals-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .canvas-wrapper {
+      position: relative;
+      width: 100%;
+      height: 360px;
+      background: var(--bg-obsidian);
+      border: 1px solid rgba(0, 243, 255, 0.2);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .canvas-overlay-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(7, 11, 17, 0.82);
+      border: 1px solid rgba(0, 243, 255, 0.25);
+      padding: 3px 8px;
+      border-radius: 5px;
+      font-size: 0.68rem;
+      color: var(--neon-cyan);
+      pointer-events: none;
+    }
+
+    .legend-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 0.65rem;
+      font-size: 0.7rem;
+      color: var(--text-secondary);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .legend-swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+    }
+
+    /* ==========================================================================
+       DIDACTIC CLINICAL GUIDE DRAWER / SECTION
+       ========================================================================== */
+    .didactic-section {
+      background: var(--bg-slate-900);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+      transition: all 0.3s ease;
+    }
+
+    .didactic-section.collapsed {
+      display: none;
+    }
+
+    .didactic-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-top: 0.75rem;
+    }
+
+    .didactic-card {
+      background: var(--bg-slate-800);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: var(--radius-md);
+      padding: 0.9rem;
+    }
+
+    .didactic-card h4 {
+      color: var(--neon-cyan);
+      font-size: 0.8rem;
+      margin-bottom: 0.4rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .didactic-card p {
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .formula-box {
+      margin-top: 0.5rem;
+      background: var(--bg-obsidian);
+      border: 1px solid rgba(0, 243, 255, 0.2);
+      border-radius: 4px;
+      padding: 0.35rem 0.6rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--neon-emerald);
+    }
+
+    /* Toast Notification */
+    .toast-msg {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--bg-slate-800);
+      border: 1px solid var(--neon-cyan);
+      color: var(--neon-cyan);
+      padding: 0.65rem 1rem;
+      border-radius: var(--radius-md);
+      box-shadow: 0 0 20px rgba(0, 243, 255, 0.3);
+      font-size: 0.76rem;
+      z-index: 100;
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+
+    .toast-msg.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.25rem;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      margin-top: 1rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP NAVIGATION HEADER -->
+  <header>
+    <div class="brand">
+      <div class="brand-icon" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00f3ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10 2v7.31"/><path d="M14 9.3V1.99"/><path d="M8.5 2h7"/><path d="M14 9.3a6.5 6.5 0 1 1-4 0"/><path d="M5.52 16h12.96"/>
+        </svg>
+      </div>
+      <div class="brand-titles">
+        <h1>Pharmacokinetics-Compartment-Lab</h1>
+        <div class="subtitle" data-i18n="appSubtitle">Enfermería, Farmacología y Práctica Clínica</div>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <button id="toggleDidacticBtn" class="didactic-toggle-btn" type="button">
+        <span>📘</span>
+        <span data-i18n="didacticBtn">Guía Clínica &amp; Fórmulas</span>
+      </button>
+
+      <!-- TRILINGUAL SWITCHER (ES / FR / EN) -->
+      <div class="lang-switcher" role="group" aria-label="Language Selector">
+        <button type="button" class="lang-btn active" data-lang="es">ES</button>
+        <button type="button" class="lang-btn" data-lang="fr">FR</button>
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN APPLICATION CONTAINER -->
+  <main class="app-container">
+
+    <!-- LEFT COLUMN: CLINICAL CONTROLS -->
+    <aside class="controls-stack">
+
+      <!-- 1. COMPARTMENT MODEL & ROUTE -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title"><span class="dot"></span><span data-i18n="modelConfigTitle">Modelo &amp; Vía de Administración</span></h2>
+        </div>
+
+        <div style="margin-bottom: 0.75rem;">
+          <div style="font-size:0.7rem; color:var(--text-secondary); margin-bottom:0.35rem;" data-i18n="compartmentModelLabel">Arquitectura Compartimental:</div>
+          <div class="segmented-group" id="modelSelector">
+            <button type="button" class="seg-btn active" data-model="1" data-i18n="oneCompBtn">1 Compartimento</button>
+            <button type="button" class="seg-btn" data-model="2" data-i18n="twoCompBtn">2 Compartimentos</button>
+          </div>
+        </div>
+
+        <div>
+          <div style="font-size:0.7rem; color:var(--text-secondary); margin-bottom:0.35rem;" data-i18n="routeLabel">Vía / Régimen Posológico:</div>
+          <div class="segmented-group three-col" id="routeSelector">
+            <button type="button" class="seg-btn active" data-route="bolus" data-i18n="routeBolus">Bolo IV</button>
+            <button type="button" class="seg-btn" data-route="infusion" data-i18n="routeInfusion">Infusión IV</button>
+            <button type="button" class="seg-btn" data-route="oral" data-i18n="routeOral">Vía Oral</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. ADMINISTRATION ACTIONS -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title"><span class="dot"></span><span data-i18n="adminActionTitle">Control de Administración</span></h2>
+        </div>
+
+        <div class="action-bar">
+          <button type="button" id="administerBtn" class="btn-primary-inject">
+            <span>💉</span>
+            <span id="administerBtnText" data-i18n="injectBolusBtn">Inyectar Bolo IV</span>
+          </button>
+          <button type="button" id="pauseBtn" class="btn-secondary" data-i18n="pauseBtn">⏸ Pausar</button>
+          <button type="button" id="resetBtn" class="btn-secondary" data-i18n="resetBtn">↺ Reiniciar</button>
+        </div>
+      </section>
+
+      <!-- 3. PHARMACOKINETIC PARAMETERS SLIDERS -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title"><span class="dot"></span><span data-i18n="pkParamsTitle">Parámetros Farmacocinéticos</span></h2>
+        </div>
+
+        <div class="slider-group">
+          <!-- Dose D -->
+          <div class="slider-item" id="doseSliderGroup">
+            <div class="slider-label-row">
+              <label for="doseSlider" data-i18n="doseLabel">Dosis Administrada (D)</label>
+              <span class="slider-val" id="doseVal">500 mg</span>
+            </div>
+            <input type="range" id="doseSlider" min="50" max="1500" step="25" value="500" />
+          </div>
+
+          <!-- Infusion Rate R0 (Only visible in infusion mode) -->
+          <div class="slider-item hidden" id="infusionSliderGroup">
+            <div class="slider-label-row">
+              <label for="infusionSlider" data-i18n="infusionRateLabel">Velocidad Infusión (R₀)</label>
+              <span class="slider-val" id="infusionVal">120 mg/h</span>
+            </div>
+            <input type="range" id="infusionSlider" min="10" max="500" step="10" value="120" />
+          </div>
+
+          <!-- Absorption Rate ka (Only visible in oral mode) -->
+          <div class="slider-item hidden" id="kaSliderGroup">
+            <div class="slider-label-row">
+              <label for="kaSlider" data-i18n="kaLabel">Constante Absorción (kₐ)</label>
+              <span class="slider-val" id="kaVal">1.20 h⁻¹</span>
+            </div>
+            <input type="range" id="kaSlider" min="0.2" max="3.5" step="0.1" value="1.2" />
+          </div>
+
+          <!-- Central Volume V1 -->
+          <div class="slider-item">
+            <div class="slider-label-row">
+              <label for="v1Slider" data-i18n="v1Label">Volumen Central / Plasma (V₁)</label>
+              <span class="slider-val" id="v1Val">25 L</span>
+            </div>
+            <input type="range" id="v1Slider" min="5" max="100" step="1" value="25" />
+          </div>
+
+          <!-- Clearance CL -->
+          <div class="slider-item">
+            <div class="slider-label-row">
+              <label for="clSlider" data-i18n="clLabel">Aclaramiento Sistémico (CL)</label>
+              <span class="slider-val" id="clVal">5.0 L/h</span>
+            </div>
+            <input type="range" id="clSlider" min="0.5" max="25" step="0.5" value="5.0" />
+          </div>
+
+          <!-- Intercompartmental Transfer Q (Only visible in 2-compartment mode) -->
+          <div class="slider-item hidden" id="qSliderGroup">
+            <div class="slider-label-row">
+              <label for="qSlider" data-i18n="qLabel">Transferencia Tisular (Q)</label>
+              <span class="slider-val" id="qVal">12.0 L/h</span>
+            </div>
+            <input type="range" id="qSlider" min="1" max="40" step="1" value="12" />
+          </div>
+
+          <!-- Peripheral Volume V2 (Only visible in 2-compartment mode) -->
+          <div class="slider-item hidden" id="v2SliderGroup">
+            <div class="slider-label-row">
+              <label for="v2Slider" data-i18n="v2Label">Volumen Periférico / Tejidos (V₂)</label>
+              <span class="slider-val" id="v2Val">60 L</span>
+            </div>
+            <input type="range" id="v2Slider" min="10" max="200" step="5" value="60" />
+          </div>
+
+          <!-- Therapeutic Window: MEC & MTC -->
+          <div class="slider-item">
+            <div class="slider-label-row">
+              <label for="mecSlider" data-i18n="mecLabel">Conc. Mínima Efectiva (CME)</label>
+              <span class="slider-val" id="mecVal" style="color:var(--neon-emerald);">8.0 mg/L</span>
+            </div>
+            <input type="range" id="mecSlider" min="1" max="30" step="0.5" value="8.0" />
+          </div>
+
+          <div class="slider-item">
+            <div class="slider-label-row">
+              <label for="mtcSlider" data-i18n="mtcLabel">Conc. Mínima Tóxica (CMT)</label>
+              <span class="slider-val" id="mtcVal" style="color:var(--neon-magenta);">22.0 mg/L</span>
+            </div>
+            <input type="range" id="mtcSlider" min="5" max="60" step="1" value="22.0" />
+          </div>
+
+          <!-- Simulation Speed -->
+          <div class="slider-item">
+            <div class="slider-label-row">
+              <label for="speedSlider" data-i18n="speedLabel">Velocidad Simulación</label>
+              <span class="slider-val" id="speedVal">2.0 h/s</span>
+            </div>
+            <input type="range" id="speedSlider" min="0.5" max="6" step="0.5" value="2.0" />
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. CLINICAL DRUG PRESETS -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title"><span class="dot"></span><span data-i18n="presetsTitle">Casos Clínicos Preconfigurados</span></h2>
+        </div>
+
+        <div class="preset-grid">
+          <button type="button" class="preset-btn" data-preset="gentamicin">
+            <span class="preset-name" data-i18n="preset1Name">Gentamicina IV</span>
+            <span class="preset-tag" data-i18n="preset1Tag">1-Comp · Margen Estrecho</span>
+          </button>
+          <button type="button" class="preset-btn" data-preset="vancomycin">
+            <span class="preset-name" data-i18n="preset2Name">Vancomicina Perf.</span>
+            <span class="preset-tag" data-i18n="preset2Tag">2-Comp · Infusión Continua</span>
+          </button>
+          <button type="button" class="preset-btn" data-preset="diazepam">
+            <span class="preset-name" data-i18n="preset3Name">Diazepam Lipofílico</span>
+            <span class="preset-tag" data-i18n="preset3Tag">2-Comp · Redistribución</span>
+          </button>
+          <button type="button" class="preset-btn" data-preset="amoxicillin">
+            <span class="preset-name" data-i18n="preset4Name">Amoxicilina Oral</span>
+            <span class="preset-tag" data-i18n="preset4Tag">1-Comp · Absorción kₐ</span>
+          </button>
+        </div>
+      </section>
+
+    </aside>
+
+    <!-- RIGHT COLUMN: TELEMETRY, GEODESIC COMPARTMENT CANVAS & PK CURVE -->
+    <div class="workspace-stack">
+
+      <!-- REAL-TIME TELEMETRY CARDS -->
+      <section class="telemetry-grid" aria-label="Real-Time Pharmacokinetic Telemetry">
+        <div class="metric-card">
+          <span class="metric-title" data-i18n="teleCp">Conc. Plasma (Cₚ)</span>
+          <span class="metric-value" id="teleCpVal">0.00 mg/L</span>
+          <span class="metric-sub" data-i18n="teleCpSub">Compartimento Central</span>
+        </div>
+
+        <div class="metric-card magenta">
+          <span class="metric-title" data-i18n="teleCt">Conc. Tejidos (Cₜ)</span>
+          <span class="metric-value" id="teleCtVal">--</span>
+          <span class="metric-sub" data-i18n="teleCtSub">Compartimento Periférico</span>
+        </div>
+
+        <div class="metric-card emerald">
+          <span class="metric-title" data-i18n="teleHalfLife">Vida Media (t₁/₂)</span>
+          <span class="metric-value" id="teleHalfLifeVal">3.47 h</span>
+          <span class="metric-sub" id="teleKelSub">kₑₗ = 0.200 h⁻¹</span>
+        </div>
+
+        <div class="metric-card amber">
+          <span class="metric-title" data-i18n="teleCmax">Pico Máx (Cₘₐₓ)</span>
+          <span class="metric-value" id="teleCmaxVal">0.00 mg/L</span>
+          <span class="metric-sub" id="teleTimeSub">t = 0.0 h</span>
+        </div>
+
+        <div class="metric-card">
+          <span class="metric-title" data-i18n="teleAuc">Exposición (AUC)</span>
+          <span class="metric-value" id="teleAucVal">0.0 mg·h/L</span>
+          <span class="metric-sub" data-i18n="teleAucSub">Área Bajo la Curva</span>
+        </div>
+
+        <div class="metric-card emerald">
+          <span class="metric-title" data-i18n="teleStatus">Estado Clínico</span>
+          <div style="margin: 0.2rem 0;">
+            <span id="clinicalStatusBadge" class="status-pill status-sub" data-i18n="statusSub">Subterapéutico</span>
+          </div>
+          <span class="metric-sub" id="windowRangeText">CME 8 – CMT 22</span>
+        </div>
+      </section>
+
+      <!-- DUAL INTERACTIVE NEON CANVASES -->
+      <section class="visuals-grid">
+        <!-- LEFT CANVAS: GEODESIC COMPARTMENT & FLUX MODEL -->
+        <div class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title"><span class="dot"></span><span data-i18n="compCanvasTitle">Dinámica Compartimental &amp; Geodésicas de Flujo</span></h2>
+          </div>
+          <div class="canvas-wrapper">
+            <canvas id="compartmentCanvas"></canvas>
+            <div class="canvas-overlay-badge" id="modelBadge">1-COMPARTMENT MODEL</div>
+          </div>
+          <div class="legend-bar">
+            <div class="legend-item">
+              <span class="legend-swatch" style="background:var(--neon-cyan); box-shadow:0 0 6px var(--neon-cyan);"></span>
+              <span data-i18n="legCentral">V₁ Plasma / Central</span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-swatch" style="background:var(--neon-magenta); box-shadow:0 0 6px var(--neon-magenta);"></span>
+              <span data-i18n="legPeriph">V₂ Tejidos Periféricos</span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-swatch" style="background:var(--neon-amber); box-shadow:0 0 6px var(--neon-amber);"></span>
+              <span data-i18n="legClearance">Aclaramiento Renal/Hepático</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT CANVAS: PLASMA CONCENTRATION-TIME CURVE -->
+        <div class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title"><span class="dot"></span><span data-i18n="curveCanvasTitle">Curva Concentración-Tiempo &amp; Ventana Terapéutica</span></h2>
+          </div>
+          <div class="canvas-wrapper">
+            <canvas id="curveCanvas"></canvas>
+            <div class="canvas-overlay-badge" id="curveTimeBadge">t = 0.00 h</div>
+          </div>
+          <div class="legend-bar">
+            <div class="legend-item">
+              <span class="legend-swatch" style="background:var(--neon-cyan); box-shadow:0 0 6px var(--neon-cyan);"></span>
+              <span data-i18n="legCpCurve">Cₚ(t) Plasma</span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-swatch" style="background:var(--neon-magenta); box-shadow:0 0 6px var(--neon-magenta);"></span>
+              <span data-i18n="legCtCurve">Cₜ(t) Tejidos</span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-swatch" style="background:rgba(0, 255, 157, 0.25); border:1px solid var(--neon-emerald);"></span>
+              <span data-i18n="legWindow">Ventana Terapéutica</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- DIDACTIC CLINICAL EXPLANATION SECTION -->
+      <section class="didactic-section" id="didacticPanel">
+        <div class="panel-header">
+          <h2 class="panel-title"><span class="dot"></span><span data-i18n="didacticSectionTitle">Fundamentos Farmacocinéticos para Práctica Clínica y Enfermería</span></h2>
+        </div>
+
+        <div class="didactic-grid">
+          <div class="didactic-card">
+            <h4 data-i18n="didactic1Title">1. Vida Media de Eliminación (t₁/₂)</h4>
+            <p data-i18n="didactic1Body">Tiempo necesario para que la concentración plasmática del fármaco se reduzca a la mitad. Tras 4 a 5 vidas medias se alcanza el estado estacionario (steady-state) en infusión continua o se elimina >95% del fármaco.</p>
+            <div class="formula-box">t₁/₂ = ln(2) / kₑₗ = (0.693 × V₁) / CL</div>
+          </div>
+
+          <div class="didactic-card">
+            <h4 data-i18n="didactic2Title">2. Aclaramiento Sistémico (CL)</h4>
+            <p data-i18n="didactic2Body">Volumen teórico de plasma depurado completamente del fármaco por unidad de tiempo (L/h) mediante metabolismo hepático y excreción renal. En insuficiencia renal o hepática, el CL disminuye y prolonga t₁/₂.</p>
+            <div class="formula-box">CL = kₑₗ × V₁  |  Cₛₛ = R₀ / CL</div>
+          </div>
+
+          <div class="didactic-card">
+            <h4 data-i18n="didactic3Title">3. Ventana Terapéutica (CME – CMT)</h4>
+            <p data-i18n="didactic3Body">Rango entre la Concentración Mínima Efectiva (CME) y la Concentración Mínima Tóxica (CMT). Fármacos de índice terapéutico estrecho (ej. Gentamicina, Vancomicina, Digoxina) exigen monitorización estricta.</p>
+            <div class="formula-box">CME ≤ Cₚ(t) &lt; CMT</div>
+          </div>
+
+          <div class="didactic-card">
+            <h4 data-i18n="didactic4Title">4. Modelo Bicompartimental &amp; Redistribución</h4>
+            <p data-i18n="didactic4Body">El fármaco accede primero al compartimento central bien perfundido (V₁: sangre, corazón, riñón) y luego se distribuye hacia tejidos periféricos (V₂: músculo, tejido adiposo), generando una fase rápida α y una lenta β.</p>
+            <div class="formula-box">k₁₂ = Q / V₁  |  k₂₁ = Q / V₂</div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer>
+    <span data-i18n="footerText">Pharmacokinetics-Compartment-Lab · Simulador Docente Open-Source de Farmacología Clínica</span>
+  </footer>
+
+  <!-- NON-BLOCKING TOAST NOTIFICATION -->
+  <div id="toastMsg" class="toast-msg" role="status" aria-live="polite"></div>
+
+  <script>
+    /* ==========================================================================
+       TRILINGUAL DICTIONARY (ES / FR / EN)
+       ========================================================================== */
+    const I18N = {
+      es: {
+        appSubtitle: "Enfermería, Farmacología y Práctica Clínica",
+        didacticBtn: "Guía Clínica & Fórmulas",
+        modelConfigTitle: "Modelo & Vía de Administración",
+        compartmentModelLabel: "Arquitectura Compartimental:",
+        oneCompBtn: "1 Compartimento",
+        twoCompBtn: "2 Compartimentos",
+        routeLabel: "Vía / Régimen Posológico:",
+        routeBolus: "Bolo IV",
+        routeInfusion: "Infusión IV",
+        routeOral: "Vía Oral",
+        adminActionTitle: "Control de Administración",
+        injectBolusBtn: "Inyectar Bolo IV",
+        startInfusionBtn: "Iniciar Infusión Continua",
+        stopInfusionBtn: "Detener Infusión IV",
+        adminOralBtn: "Administrar Dosis Oral",
+        pauseBtn: "⏸ Pausar",
+        resumeBtn: "▶ Reanudar",
+        resetBtn: "↺ Reiniciar",
+        pkParamsTitle: "Parámetros Farmacocinéticos",
+        doseLabel: "Dosis Administrada (D)",
+        infusionRateLabel: "Velocidad Infusión (R₀)",
+        kaLabel: "Constante Absorción (kₐ)",
+        v1Label: "Volumen Central / Plasma (V₁)",
+        clLabel: "Aclaramiento Sistémico (CL)",
+        qLabel: "Transferencia Tisular (Q)",
+        v2Label: "Volumen Periférico / Tejidos (V₂)",
+        mecLabel: "Conc. Mínima Efectiva (CME)",
+        mtcLabel: "Conc. Mínima Tóxica (CMT)",
+        speedLabel: "Velocidad Simulación",
+        presetsTitle: "Casos Clínicos Preconfigurados",
+        preset1Name: "Gentamicina IV",
+        preset1Tag: "1-Comp · Margen Estrecho",
+        preset2Name: "Vancomicina Perf.",
+        preset2Tag: "2-Comp · Infusión Continua",
+        preset3Name: "Diazepam Lipofílico",
+        preset3Tag: "2-Comp · Redistribución",
+        preset4Name: "Amoxicilina Oral",
+        preset4Tag: "1-Comp · Absorción kₐ",
+        teleCp: "Conc. Plasma (Cₚ)",
+        teleCpSub: "Compartimento Central",
+        teleCt: "Conc. Tejidos (Cₜ)",
+        teleCtSub: "Compartimento Periférico",
+        teleHalfLife: "Vida Media (t₁/₂)",
+        teleCmax: "Pico Máx (Cₘₐₓ)",
+        teleAuc: "Exposición (AUC)",
+        teleAucSub: "Área Bajo la Curva",
+        teleStatus: "Estado Clínico",
+        statusSub: "Subterapéutico",
+        statusTherapeutic: "Rango Terapéutico",
+        statusToxic: "Toxicidad / Alerta",
+        compCanvasTitle: "Dinámica Compartimental & Geodésicas de Flujo",
+        legCentral: "V₁ Plasma / Central",
+        legPeriph: "V₂ Tejidos Periféricos",
+        legClearance: "Aclaramiento Renal/Hepático",
+        curveCanvasTitle: "Curva Concentración-Tiempo & Ventana Terapéutica",
+        legCpCurve: "Cₚ(t) Plasma",
+        legCtCurve: "Cₜ(t) Tejidos",
+        legWindow: "Ventana Terapéutica",
+        didacticSectionTitle: "Fundamentos Farmacocinéticos para Práctica Clínica y Enfermería",
+        didactic1Title: "1. Vida Media de Eliminación (t₁/₂)",
+        didactic1Body: "Tiempo necesario para que la concentración plasmática del fármaco se reduzca a la mitad. Tras 4 a 5 vidas medias se alcanza el estado estacionario (steady-state) en infusión continua o se elimina >95% del fármaco.",
+        didactic2Title: "2. Aclaramiento Sistémico (CL)",
+        didactic2Body: "Volumen teórico de plasma depurado completamente del fármaco por unidad de tiempo (L/h) mediante metabolismo hepático y excreción renal. En insuficiencia renal o hepática, el CL disminuye y prolonga t₁/₂.",
+        didactic3Title: "3. Ventana Terapéutica (CME – CMT)",
+        didactic3Body: "Rango entre la Concentración Mínima Efectiva (CME) y la Concentración Mínima Tóxica (CMT). Fármacos de índice terapéutico estrecho (ej. Gentamicina, Vancomicina, Digoxina) exigen monitorización estricta.",
+        didactic4Title: "4. Modelo Bicompartimental & Redistribución",
+        didactic4Body: "El fármaco accede primero al compartimento central bien perfundido (V₁: sangre, corazón, riñón) y luego se distribuye hacia tejidos periféricos (V₂: músculo, tejido adiposo), generando una fase rápida α y una lenta β.",
+        footerText: "Pharmacokinetics-Compartment-Lab · Simulador Docente Open-Source de Farmacología Clínica",
+        canvasCentralNode: "V₁ PLASMA",
+        canvasPeriphNode: "V₂ TEJIDOS",
+        canvasElimNode: "ACLARAMIENTO (CL)",
+        canvasInputNode: "APORTE / DOSIS",
+        canvasDepotNode: "DEPÓSITO GI (kₐ)",
+        canvasToxicLabel: "ZONA TÓXICA (>CMT)",
+        canvasTherapLabel: "VENTANA TERAPÉUTICA",
+        canvasSubLabel: "SUBTERAPÉUTICO (<CME)",
+        toastBolus: "Bolo IV administrado en compartimento central",
+        toastOral: "Dosis oral administrada en tracto gastrointestinal",
+        toastInfusionOn: "Infusión IV continua iniciada",
+        toastInfusionOff: "Infusión IV continua detenida",
+        toastPreset: "Caso clínico cargado: ",
+        toastReset: "Simulación reiniciada"
+      },
+      fr: {
+        appSubtitle: "Soins Infirmiers, Pharmacologie et Pratique Clinique",
+        didacticBtn: "Guide Clinique & Formules",
+        modelConfigTitle: "Modèle & Voie d'Administration",
+        compartmentModelLabel: "Architecture Compartimentale :",
+        oneCompBtn: "1 Compartiment",
+        twoCompBtn: "2 Compartiments",
+        routeLabel: "Voie / Schéma Posologique :",
+        routeBolus: "Bolus IV",
+        routeInfusion: "Perfusion IV",
+        routeOral: "Voie Orale",
+        adminActionTitle: "Contrôle d'Administration",
+        injectBolusBtn: "Injecter Bolus IV",
+        startInfusionBtn: "Démarrer Perfusion IV",
+        stopInfusionBtn: "Arrêter Perfusion IV",
+        adminOralBtn: "Administrer Dose Orale",
+        pauseBtn: "⏸ Pause",
+        resumeBtn: "▶ Reprendre",
+        resetBtn: "↺ Réinitialiser",
+        pkParamsTitle: "Paramètres Pharmacocinétiques",
+        doseLabel: "Dose Administrée (D)",
+        infusionRateLabel: "Débit de Perfusion (R₀)",
+        kaLabel: "Constante d'Absorption (kₐ)",
+        v1Label: "Volume Central / Plasma (V₁)",
+        clLabel: "Clairance Systémique (CL)",
+        qLabel: "Transfert Tissulaire (Q)",
+        v2Label: "Volume Périphérique / Tissus (V₂)",
+        mecLabel: "Conc. Minimale Efficace (CME)",
+        mtcLabel: "Conc. Minimale Toxique (CMT)",
+        speedLabel: "Vitesse de Simulation",
+        presetsTitle: "Cas Cliniques Préconfigurés",
+        preset1Name: "Gentamicine IV",
+        preset1Tag: "1-Comp · Marge Étroite",
+        preset2Name: "Vancomycine Perf.",
+        preset2Tag: "2-Comp · Perfusion Continue",
+        preset3Name: "Diazépam Lipophile",
+        preset3Tag: "2-Comp · Redistribution",
+        preset4Name: "Amoxicilline Orale",
+        preset4Tag: "1-Comp · Absorption kₐ",
+        teleCp: "Conc. Plasma (Cₚ)",
+        teleCpSub: "Compartiment Central",
+        teleCt: "Conc. Tissus (Cₜ)",
+        teleCtSub: "Compartiment Périphérique",
+        teleHalfLife: "Demi-vie (t₁/₂)",
+        teleCmax: "Pic Max (Cₘₐₓ)",
+        teleAuc: "Exposition (ASC / AUC)",
+        teleAucSub: "Aire Sous la Courbe",
+        teleStatus: "Statut Clinique",
+        statusSub: "Sous-thérapeutique",
+        statusTherapeutic: "Zone Thérapeutique",
+        statusToxic: "Toxicité / Alerte",
+        compCanvasTitle: "Dynamique Compartimentale & Géodésiques de Flux",
+        legCentral: "V₁ Plasma / Central",
+        legPeriph: "V₂ Tissus Périphériques",
+        legClearance: "Clairance Rénale/Hépatique",
+        curveCanvasTitle: "Courbe Concentration-Temps & Fenêtre Thérapeutique",
+        legCpCurve: "Cₚ(t) Plasma",
+        legCtCurve: "Cₜ(t) Tissus",
+        legWindow: "Fenêtre Thérapeutique",
+        didacticSectionTitle: "Fondements Pharmacocinétiques pour la Pratique Clinique et Infirmière",
+        didactic1Title: "1. Demi-vie d'Élimination (t₁/₂)",
+        didactic1Body: "Temps nécessaire pour que la concentration plasmatique diminue de moitié. Après 4 à 5 demi-vies, l'état d'équilibre (steady-state) est atteint en perfusion continue ou >95% du médicament est éliminé.",
+        didactic2Title: "2. Clairance Systémique (CL)",
+        didactic2Body: "Volume théorique de plasma totalement épuré du médicament par unité de temps (L/h) par voie hépatique et rénale. En cas d'insuffisance rénale/hépatique, la CL baisse et allonge t₁/₂.",
+        didactic3Title: "3. Fenêtre Thérapeutique (CME – CMT)",
+        didactic3Body: "Intervalle entre la Concentration Minimale Efficace (CME) et la Concentration Minimale Toxique (CMT). Les médicaments à index thérapeutique étroit exigent un suivi pharmacologique.",
+        didactic4Title: "4. Modèle Bicompartimental & Redistribution",
+        didactic4Body: "Le médicament atteint d'abord le compartiment central bien perfusé (V₁ : sang, cœur, rein) puis diffuse vers les tissus périphériques (V₂ : muscle, graisse), créant une phase rapide α et lente β.",
+        footerText: "Pharmacokinetics-Compartment-Lab · Simulateur Pédagogique Open-Source de Pharmacologie Clinique",
+        canvasCentralNode: "V₁ PLASMA",
+        canvasPeriphNode: "V₂ TISSUS",
+        canvasElimNode: "CLAIRANCE (CL)",
+        canvasInputNode: "APPORT / DOSE",
+        canvasDepotNode: "DÉPÔT GI (kₐ)",
+        canvasToxicLabel: "ZONE TOXIQUE (>CMT)",
+        canvasTherapLabel: "FENÊTRE THÉRAPEUTIQUE",
+        canvasSubLabel: "SOUS-THÉRAPEUTIQUE (<CME)",
+        toastBolus: "Bolus IV administré dans le compartiment central",
+        toastOral: "Dose orale administrée dans le tractus GI",
+        toastInfusionOn: "Perfusion IV continue démarrée",
+        toastInfusionOff: "Perfusion IV continue arrêtée",
+        toastPreset: "Cas clinique chargé : ",
+        toastReset: "Simulation réinitialisée"
+      },
+      en: {
+        appSubtitle: "Nursing, Pharmacology & Clinical Practice",
+        didacticBtn: "Clinical Guide & Formulas",
+        modelConfigTitle: "Model & Administration Route",
+        compartmentModelLabel: "Compartmental Architecture:",
+        oneCompBtn: "1-Compartment",
+        twoCompBtn: "2-Compartment",
+        routeLabel: "Route / Dosing Regimen:",
+        routeBolus: "IV Bolus",
+        routeInfusion: "IV Infusion",
+        routeOral: "Oral Route",
+        adminActionTitle: "Administration Controls",
+        injectBolusBtn: "Inject IV Bolus",
+        startInfusionBtn: "Start Continuous Infusion",
+        stopInfusionBtn: "Stop IV Infusion",
+        adminOralBtn: "Administer Oral Dose",
+        pauseBtn: "⏸ Pause",
+        resumeBtn: "▶ Resume",
+        resetBtn: "↺ Reset",
+        pkParamsTitle: "Pharmacokinetic Parameters",
+        doseLabel: "Administered Dose (D)",
+        infusionRateLabel: "Infusion Rate (R₀)",
+        kaLabel: "Absorption Rate Const (kₐ)",
+        v1Label: "Central / Plasma Volume (V₁)",
+        clLabel: "Systemic Clearance (CL)",
+        qLabel: "Intercompartmental Flux (Q)",
+        v2Label: "Peripheral / Tissue Vol (V₂)",
+        mecLabel: "Min Effective Conc (MEC)",
+        mtcLabel: "Min Toxic Conc (MTC)",
+        speedLabel: "Simulation Speed",
+        presetsTitle: "Clinical Drug Presets",
+        preset1Name: "Gentamicin IV",
+        preset1Tag: "1-Comp · Narrow Index",
+        preset2Name: "Vancomycin Inf.",
+        preset2Tag: "2-Comp · Continuous IV",
+        preset3Name: "Diazepam Lipophilic",
+        preset3Tag: "2-Comp · Redistribution",
+        preset4Name: "Amoxicillin Oral",
+        preset4Tag: "1-Comp · Absorption kₐ",
+        teleCp: "Plasma Conc (Cₚ)",
+        teleCpSub: "Central Compartment",
+        teleCt: "Tissue Conc (Cₜ)",
+        teleCtSub: "Peripheral Compartment",
+        teleHalfLife: "Half-Life (t₁/₂)",
+        teleCmax: "Peak Conc (Cₘₐₓ)",
+        teleAuc: "Exposure (AUC)",
+        teleAucSub: "Area Under Curve",
+        teleStatus: "Clinical Status",
+        statusSub: "Sub-therapeutic",
+        statusTherapeutic: "Therapeutic Window",
+        statusToxic: "Toxic / Alert",
+        compCanvasTitle: "Compartmental Dynamics & Geodesic Flux Pathways",
+        legCentral: "V₁ Plasma / Central",
+        legPeriph: "V₂ Peripheral Tissues",
+        legClearance: "Renal/Hepatic Clearance",
+        curveCanvasTitle: "Concentration-Time Curve & Therapeutic Window",
+        legCpCurve: "Cₚ(t) Plasma",
+        legCtCurve: "Cₜ(t) Tissues",
+        legWindow: "Therapeutic Window",
+        didacticSectionTitle: "Pharmacokinetic Principles for Nursing & Clinical Practice",
+        didactic1Title: "1. Elimination Half-Life (t₁/₂)",
+        didactic1Body: "Time required for plasma drug concentration to decrease by 50%. Steady-state during continuous infusion—or >95% drug elimination—is reached after 4 to 5 half-lives.",
+        didactic2Title: "2. Systemic Clearance (CL)",
+        didactic2Body: "Theoretical volume of plasma completely cleared of drug per unit time (L/h) via hepatic metabolism and renal excretion. Renal or hepatic impairment reduces CL and prolongs t₁/₂.",
+        didactic3Title: "3. Therapeutic Window (MEC – MTC)",
+        didactic3Body: "Concentration range between Minimum Effective Concentration (MEC) and Minimum Toxic Concentration (MTC). Narrow therapeutic index drugs require close clinical monitoring.",
+        didactic4Title: "4. Two-Compartment Model & Redistribution",
+        didactic4Body: "Drug enters the well-perfused central compartment (V₁: blood, heart, kidneys) first, then distributes into peripheral tissues (V₂: muscle, adipose), producing rapid α and slow β phases.",
+        footerText: "Pharmacokinetics-Compartment-Lab · Open-Source Clinical Pharmacology Teaching Simulator",
+        canvasCentralNode: "V₁ PLASMA",
+        canvasPeriphNode: "V₂ TISSUES",
+        canvasElimNode: "CLEARANCE (CL)",
+        canvasInputNode: "DOSE INPUT",
+        canvasDepotNode: "GI DEPOT (kₐ)",
+        canvasToxicLabel: "TOXIC ZONE (>MTC)",
+        canvasTherapLabel: "THERAPEUTIC WINDOW",
+        canvasSubLabel: "SUB-THERAPEUTIC (<MEC)",
+        toastBolus: "IV Bolus injected into central compartment",
+        toastOral: "Oral dose administered into GI depot",
+        toastInfusionOn: "Continuous IV infusion started",
+        toastInfusionOff: "Continuous IV infusion stopped",
+        toastPreset: "Clinical preset loaded: ",
+        toastReset: "Simulation reset"
+      }
+    };
+
+    /* ==========================================================================
+       SIMULATION STATE & PHARMACOKINETIC ENGINE
+       ========================================================================== */
+    const state = {
+      lang: 'es',
+      compartments: 1,      // 1 or 2
+      route: 'bolus',       // 'bolus', 'infusion', 'oral'
+      isPaused: false,
+      isInfusing: false,
+
+      // PK Parameters
+      dose: 500,            // mg
+      infusionRate: 120,    // mg/h
+      ka: 1.2,              // h^-1
+      v1: 25,               // L
+      cl: 5.0,              // L/h
+      q: 12.0,              // L/h
+      v2: 60,               // L
+      mec: 8.0,             // mg/L
+      mtc: 22.0,            // mg/L
+      simSpeed: 2.0,        // simulated hours per real second
+
+      // Dynamic Amounts (mg)
+      time: 0,              // simulated hours
+      aGut: 0,              // mg in GI depot (oral)
+      a1: 0,                // mg in Central compartment V1
+      a2: 0,                // mg in Peripheral compartment V2
+      cMax: 0,              // mg/L
+      auc: 0,               // mg*h/L
+
+      // History Buffer for Concentration-Time Graph
+      history: [],          // { t, cp, ct }
+      maxWindowHours: 24,
+
+      // Visual Particle Pulses along Geodesics
+      particles: [],
+      pulseFlashCentral: 0,
+      pulseFlashPeriph: 0
+    };
+
+    /* ==========================================================================
+       DOM REFERENCES
+       ========================================================================== */
+    const compCanvas = document.getElementById('compartmentCanvas');
+    const compCtx = compCanvas.getContext('2d');
+    const curveCanvas = document.getElementById('curveCanvas');
+    const curveCtx = curveCanvas.getContext('2d');
+
+    const toastEl = document.getElementById('toastMsg');
+    let toastTimer = null;
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.remove('show');
+      }, 2400);
+    }
+
+    /* ==========================================================================
+       TRANSLATION & UI SYNC
+       ========================================================================== */
+    function applyTranslations() {
+      const dict = I18N[state.lang];
+      document.documentElement.lang = state.lang;
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) {
+          el.textContent = dict[key];
+        }
+      });
+
+      // Update dynamic buttons
+      updateAdminButtonLabel();
+      document.getElementById('pauseBtn').textContent = state.isPaused ? dict.resumeBtn : dict.pauseBtn;
+      updateTelemetry();
+    }
+
+    function updateAdminButtonLabel() {
+      const dict = I18N[state.lang];
+      const btn = document.getElementById('administerBtn');
+      const txt = document.getElementById('administerBtnText');
+
+      btn.classList.remove('btn-infusion-active');
+
+      if (state.route === 'bolus') {
+        txt.textContent = dict.injectBolusBtn;
+      } else if (state.route === 'oral') {
+        txt.textContent = dict.adminOralBtn;
+      } else if (state.route === 'infusion') {
+        if (state.isInfusing) {
+          txt.textContent = dict.stopInfusionBtn;
+          btn.classList.add('btn-infusion-active');
+        } else {
+          txt.textContent = dict.startInfusionBtn;
+        }
+      }
+    }
+
+    function updateVisibilityControls() {
+      const isTwo = state.compartments === 2;
+      document.getElementById('qSliderGroup').classList.toggle('hidden', !isTwo);
+      document.getElementById('v2SliderGroup').classList.toggle('hidden', !isTwo);
+
+      document.getElementById('doseSliderGroup').classList.toggle('hidden', state.route === 'infusion');
+      document.getElementById('infusionSliderGroup').classList.toggle('hidden', state.route !== 'infusion');
+      document.getElementById('kaSliderGroup').classList.toggle('hidden', state.route !== 'oral');
+
+      document.getElementById('modelBadge').textContent = isTwo ? '2-COMPARTMENT MODEL' : '1-COMPARTMENT MODEL';
+      updateAdminButtonLabel();
+    }
+
+    /* ==========================================================================
+       PHARMACOKINETIC ODE INTEGRATION (RK4 SUB-STEPPING FOR HIGH PRECISION)
+       ========================================================================== */
+    function stepPharmacokinetics(dtHours) {
+      if (dtHours <= 0) return;
+
+      // Subdivide step into small intervals for numerical stability
+      const subSteps = 10;
+      const h = dtHours / subSteps;
+
+      const kel = state.cl / state.v1;
+      const k12 = state.compartments === 2 ? (state.q / state.v1) : 0;
+      const k21 = state.compartments === 2 ? (state.q / state.v2) : 0;
+      const r0 = (state.route === 'infusion' && state.isInfusing) ? state.infusionRate : 0;
+      const ka = (state.route === 'oral') ? state.ka : 0;
+
+      for (let i = 0; i < subSteps; i++) {
+        const prevCp = state.a1 / state.v1;
+
+        // Derivatives
+        const dAgut = -ka * state.aGut;
+        const dA1 = r0 + (ka * state.aGut) - (kel * state.a1) - (k12 * state.a1) + (k21 * state.a2);
+        const dA2 = state.compartments === 2 ? ((k12 * state.a1) - (k21 * state.a2)) : 0;
+
+        state.aGut = Math.max(0, state.aGut + dAgut * h);
+        state.a1 = Math.max(0, state.a1 + dA1 * h);
+        state.a2 = Math.max(0, state.a2 + dA2 * h);
+        state.time += h;
+
+        const currCp = state.a1 / state.v1;
+        // Trapezoidal AUC integration
+        state.auc += 0.5 * (prevCp + currCp) * h;
+
+        if (currCp > state.cMax) {
+          state.cMax = currCp;
+        }
+      }
+
+      const cp = state.a1 / state.v1;
+      const ct = state.compartments === 2 ? (state.a2 / state.v2) : 0;
+
+      // Record point if sufficient time elapsed since last sample
+      const lastPoint = state.history[state.history.length - 1];
+      if (!lastPoint || (state.time - lastPoint.t) >= 0.04) {
+        state.history.push({ t: state.time, cp, ct });
+        // Keep a rolling window of 36 simulated hours max in memory
+        while (state.history.length > 0 && (state.time - state.history[0].t) > 36) {
+          state.history.shift();
+        }
+      }
+
+      // Spawn glowing flux particles proportional to active rate processes
+      spawnGeodesicParticles(dtHours, r0, ka, kel, k12, k21, cp, ct);
+    }
+
+    /* ==========================================================================
+       GEODESIC FLUX PARTICLES ENGINE
+       ========================================================================== */
+    function spawnGeodesicParticles(dt, r0, ka, kel, k12, k21, cp, ct) {
+      // Input -> Central (Infusion or Oral Absorption)
+      const inputFlux = (r0 > 0 ? (r0 / 150) : 0) + (state.aGut > 1 ? (ka * state.aGut / 250) : 0);
+      if (inputFlux > 0.02 && Math.random() < Math.min(0.85, inputFlux * dt * 8)) {
+        state.particles.push({
+          path: 'inputToCentral',
+          progress: 0,
+          speed: 0.7 + Math.min(1.5, inputFlux * 0.4),
+          color: '#00ff9d',
+          size: 3.2
+        });
+      }
+
+      // Central -> Elimination (Clearance)
+      const elimFlux = kel * cp;
+      if (elimFlux > 0.05 && Math.random() < Math.min(0.85, elimFlux * dt * 3.5)) {
+        state.particles.push({
+          path: 'centralToElim',
+          progress: 0,
+          speed: 0.65 + Math.min(1.4, kel * 1.2),
+          color: '#ffb700',
+          size: 3.0
+        });
+      }
+
+      // 2-Compartment Bidirectional Geodesics
+      if (state.compartments === 2) {
+        const flux12 = k12 * cp;
+        if (flux12 > 0.05 && Math.random() < Math.min(0.85, flux12 * dt * 3.0)) {
+          state.particles.push({
+            path: 'centralToPeriph',
+            progress: 0,
+            speed: 0.75 + Math.min(1.4, k12 * 1.1),
+            color: '#00f3ff',
+            size: 3.0
+          });
+        }
+
+        const flux21 = k21 * ct;
+        if (flux21 > 0.05 && Math.random() < Math.min(0.85, flux21 * dt * 3.0)) {
+          state.particles.push({
+            path: 'periphToCentral',
+            progress: 0,
+            speed: 0.75 + Math.min(1.4, k21 * 1.1),
+            color: '#ff007f',
+            size: 3.0
+          });
+        }
+      }
+    }
+
+    function updateParticles(realDt) {
+      for (let i = state.particles.length - 1; i >= 0; i--) {
+        const p = state.particles[i];
+        p.progress += p.speed * realDt * (0.6 + state.simSpeed * 0.25);
+        if (p.progress >= 1) {
+          state.particles.splice(i, 1);
+        }
+      }
+      state.pulseFlashCentral = Math.max(0, state.pulseFlashCentral - realDt * 2.5);
+      state.pulseFlashPeriph = Math.max(0, state.pulseFlashPeriph - realDt * 2.5);
+    }
+
+    /* ==========================================================================
+       TELEMETRY READOUT UPDATES
+       ========================================================================== */
+    function updateTelemetry() {
+      const dict = I18N[state.lang];
+      const cp = state.a1 / state.v1;
+      const ct = state.compartments === 2 ? (state.a2 / state.v2) : 0;
+      const kel = state.cl / state.v1;
+      const halfLife = 0.693147 / kel;
+
+      document.getElementById('teleCpVal').textContent = `${cp.toFixed(2)} mg/L`;
+      document.getElementById('teleCtVal').textContent = state.compartments === 2 ? `${ct.toFixed(2)} mg/L` : '--';
+      document.getElementById('teleHalfLifeVal').textContent = `${halfLife.toFixed(2)} h`;
+      document.getElementById('teleKelSub').textContent = `kₑₗ = ${kel.toFixed(3)} h⁻¹`;
+      document.getElementById('teleCmaxVal').textContent = `${state.cMax.toFixed(2)} mg/L`;
+      document.getElementById('teleTimeSub').textContent = `t = ${state.time.toFixed(1)} h`;
+      document.getElementById('teleAucVal').textContent = `${state.auc.toFixed(1)} mg·h/L`;
+      document.getElementById('curveTimeBadge').textContent = `t = ${state.time.toFixed(2)} h`;
+
+      const mecLbl = state.lang === 'en' ? 'MEC' : 'CME';
+      const mtcLbl = state.lang === 'en' ? 'MTC' : 'CMT';
+      document.getElementById('windowRangeText').textContent = `${mecLbl} ${state.mec.toFixed(1)} – ${mtcLbl} ${state.mtc.toFixed(1)}`;
+
+      // Clinical Status Pill
+      const badge = document.getElementById('clinicalStatusBadge');
+      badge.className = 'status-pill';
+      if (cp >= state.mtc) {
+        badge.classList.add('status-toxic');
+        badge.textContent = dict.statusToxic;
+      } else if (cp >= state.mec) {
+        badge.classList.add('status-therapeutic');
+        badge.textContent = dict.statusTherapeutic;
+      } else {
+        badge.classList.add('status-sub');
+        badge.textContent = dict.statusSub;
+      }
+    }
+
+    /* ==========================================================================
+       RESPONSIVE CANVAS RESIZING WITH DEVICE PIXEL RATIO
+       ========================================================================== */
+    function resizeCanvases() {
+      [compCanvas, curveCanvas].forEach(canvas => {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+        canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+        const ctx = canvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      });
+    }
+
+    window.addEventListener('resize', resizeCanvases);
+
+    /* ==========================================================================
+       CANVAS 1: GEODESIC COMPARTMENT VISUALIZER WITH NEON SHADOWBLUR
+       ========================================================================== */
+    function quadraticBezierPoint(p0, p1, p2, t) {
+      const inv = 1 - t;
+      return {
+        x: inv * inv * p0.x + 2 * inv * t * p1.x + t * t * p2.x,
+        y: inv * inv * p0.y + 2 * inv * t * p1.y + t * t * p2.y
+      };
+    }
+
+    function drawCompartmentCanvas(nowSec) {
+      const dict = I18N[state.lang];
+      const w = compCanvas.clientWidth;
+      const h = compCanvas.clientHeight;
+      const ctx = compCtx;
+
+      ctx.clearRect(0, 0, w, h);
+
+      // Subtle sci-fi geodesic background grid
+      ctx.save();
+      ctx.strokeStyle = 'rgba(0, 243, 255, 0.045)';
+      ctx.lineWidth = 1;
+      const gridStep = 28;
+      for (let x = 0; x < w; x += gridStep) {
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, h);
+        ctx.stroke();
+      }
+      for (let y = 0; y < h; y += gridStep) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(w, y);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      const isTwo = state.compartments === 2;
+      const cp = state.a1 / state.v1;
+      const ct = isTwo ? (state.a2 / state.v2) : 0;
+
+      // Normalized concentration intensity relative to MTC (0 to 1.3)
+      const normCp = Math.min(1.3, cp / Math.max(1, state.mtc));
+      const normCt = Math.min(1.3, ct / Math.max(1, state.mtc));
+
+      // Node Coordinates
+      const inputNode = { x: w * 0.16, y: h * 0.25 };
+      const centralNode = isTwo
+        ? { x: w * 0.44, y: h * 0.52 }
+        : { x: w * 0.50, y: h * 0.52 };
+      const periphNode = { x: w * 0.80, y: h * 0.34 };
+      const elimNode = isTwo
+        ? { x: w * 0.62, y: h * 0.84 }
+        : { x: w * 0.80, y: h * 0.78 };
+
+      // Geodesic Control Points
+      const ctrlInput = { x: w * 0.22, y: h * 0.50 };
+      const ctrlElim = isTwo
+        ? { x: w * 0.44, y: h * 0.80 }
+        : { x: w * 0.62, y: h * 0.76 };
+      const ctrlC2P = { x: w * 0.60, y: h * 0.25 };
+      const ctrlP2C = { x: w * 0.66, y: h * 0.58 };
+
+      // Helper to draw glowing neon geodesic curve
+      function drawGeodesicArc(p0, ctrl, p2, color, glowBlur, lineWidth, dashed = false) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(p0.x, p0.y);
+        ctx.quadraticCurveTo(ctrl.x, ctrl.y, p2.x, p2.y);
+        ctx.strokeStyle = color;
+        ctx.lineWidth = lineWidth;
+        ctx.shadowColor = color;
+        ctx.shadowBlur = glowBlur;
+        if (dashed) {
+          ctx.setLineDash([6, 6]);
+          ctx.lineDashOffset = -nowSec * 24;
+        }
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // 1. Input Geodesic (Dose / GI Depot -> Central)
+      const hasInputActive = (state.route === 'infusion' && state.isInfusing) || (state.route === 'oral' && state.aGut > 0.5);
+      drawGeodesicArc(
+        inputNode,
+        ctrlInput,
+        centralNode,
+        hasInputActive ? '#00ff9d' : 'rgba(0, 255, 157, 0.28)',
+        hasInputActive ? 18 : 6,
+        hasInputActive ? 2.6 : 1.5,
+        true
+      );
+
+      // 2. Elimination Geodesic (Central -> Clearance)
+      const hasElimActive = cp > 0.05;
+      drawGeodesicArc(
+        centralNode,
+        ctrlElim,
+        elimNode,
+        hasElimActive ? '#ffb700' : 'rgba(255, 183, 0, 0.28)',
+        hasElimActive ? (10 + normCp * 16) : 5,
+        hasElimActive ? 2.4 : 1.5,
+        true
+      );
+
+      // 3. Two-Compartment Geodesics (Central <-> Peripheral)
+      if (isTwo) {
+        drawGeodesicArc(
+          centralNode,
+          ctrlC2P,
+          periphNode,
+          cp > 0.05 ? '#00f3ff' : 'rgba(0, 243, 255, 0.3)',
+          cp > 0.05 ? (12 + normCp * 16) : 6,
+          2.3,
+          false
+        );
+
+        drawGeodesicArc(
+          periphNode,
+          ctrlP2C,
+          centralNode,
+          ct > 0.05 ? '#ff007f' : 'rgba(255, 0, 127, 0.3)',
+          ct > 0.05 ? (12 + normCt * 16) : 6,
+          2.3,
+          false
+        );
+
+        // Rate Labels on Geodesics
+        ctx.save();
+        ctx.font = '600 10px monospace';
+        ctx.fillStyle = '#00f3ff';
+        ctx.fillText(`k₁₂ = ${(state.q / state.v1).toFixed(2)} h⁻¹`, w * 0.54, h * 0.27);
+        ctx.fillStyle = '#ff007f';
+        ctx.fillText(`k₂₁ = ${(state.q / state.v2).toFixed(2)} h⁻¹`, w * 0.59, h * 0.58);
+        ctx.restore();
+      }
+
+      // 4. Draw Animated Flux Particles with Neon Glow
+      state.particles.forEach(p => {
+        let pt = null;
+        if (p.path === 'inputToCentral') {
+          pt = quadraticBezierPoint(inputNode, ctrlInput, centralNode, p.progress);
+        } else if (p.path === 'centralToElim') {
+          pt = quadraticBezierPoint(centralNode, ctrlElim, elimNode, p.progress);
+        } else if (p.path === 'centralToPeriph' && isTwo) {
+          pt = quadraticBezierPoint(centralNode, ctrlC2P, periphNode, p.progress);
+        } else if (p.path === 'periphToCentral' && isTwo) {
+          pt = quadraticBezierPoint(periphNode, ctrlP2C, centralNode, p.progress);
+        }
+
+        if (pt) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, p.size, 0, Math.PI * 2);
+          ctx.fillStyle = '#ffffff';
+          ctx.shadowColor = p.color;
+          ctx.shadowBlur = 14;
+          ctx.fill();
+          ctx.restore();
+        }
+      });
+
+      // 5. Draw Input Source / GI Depot Node
+      ctx.save();
+      const inputRadius = 22;
+      const gutFill = state.route === 'oral' ? Math.min(1, state.aGut / Math.max(1, state.dose)) : (state.isInfusing ? 0.85 : 0.15);
+      ctx.beginPath();
+      ctx.arc(inputNode.x, inputNode.y, inputRadius, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(0, 255, 157, ${0.08 + gutFill * 0.35})`;
+      ctx.strokeStyle = '#00ff9d';
+      ctx.lineWidth = 2;
+      ctx.shadowColor = '#00ff9d';
+      ctx.shadowBlur = hasInputActive ? 18 : 6;
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.shadowBlur = 0;
+      ctx.fillStyle = '#e6f1ff';
+      ctx.font = '700 10px monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText(state.route === 'oral' ? dict.canvasDepotNode : dict.canvasInputNode, inputNode.x, inputNode.y - inputRadius - 8);
+      if (state.route === 'oral') {
+        ctx.fillStyle = '#00ff9d';
+        ctx.fillText(`${state.aGut.toFixed(0)} mg`, inputNode.x, inputNode.y + 4);
+      } else if (state.route === 'infusion') {
+        ctx.fillStyle = '#00ff9d';
+        ctx.fillText(state.isInfusing ? `${state.infusionRate} mg/h` : 'OFF', inputNode.x, inputNode.y + 4);
+      } else {
+        ctx.fillStyle = '#00ff9d';
+        ctx.fillText(`${state.dose} mg`, inputNode.x, inputNode.y + 4);
+      }
+      ctx.restore();
+
+      // 6. Draw Central Compartment (V1 Plasma) with Concentration-Reactive Glow & Geodesic Rings
+      drawCompartmentSphere(ctx, {
+        x: centralNode.x,
+        y: centralNode.y,
+        baseRadius: Math.min(54, Math.max(36, 30 + state.v1 * 0.25)),
+        conc: cp,
+        normConc: normCp,
+        isToxic: cp >= state.mtc,
+        isTherapeutic: cp >= state.mec && cp < state.mtc,
+        primaryColor: cp >= state.mtc ? '#ff007f' : '#00f3ff',
+        label: dict.canvasCentralNode,
+        subLabel: `V₁=${state.v1}L`,
+        flash: state.pulseFlashCentral,
+        nowSec
+      });
+
+      // 7. Draw Peripheral Compartment (V2 Tissues) if 2-Compartment Mode
+      if (isTwo) {
+        drawCompartmentSphere(ctx, {
+          x: periphNode.x,
+          y: periphNode.y,
+          baseRadius: Math.min(48, Math.max(32, 26 + state.v2 * 0.12)),
+          conc: ct,
+          normConc: normCt,
+          isToxic: false,
+          isTherapeutic: ct >= state.mec,
+          primaryColor: '#ff007f',
+          label: dict.canvasPeriphNode,
+          subLabel: `V₂=${state.v2}L`,
+          flash: state.pulseFlashPeriph,
+          nowSec: nowSec + 1.3
+        });
+      }
+
+      // 8. Draw Elimination / Clearance Organ Node
+      ctx.save();
+      const elimRadius = 22;
+      ctx.beginPath();
+      ctx.arc(elimNode.x, elimNode.y, elimRadius, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(255, 183, 0, ${0.08 + Math.min(0.4, normCp * 0.3)})`;
+      ctx.strokeStyle = '#ffb700';
+      ctx.lineWidth = 2;
+      ctx.shadowColor = '#ffb700';
+      ctx.shadowBlur = hasElimActive ? 16 : 6;
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.shadowBlur = 0;
+      ctx.fillStyle = '#ffb700';
+      ctx.font = '700 10px monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText(`CL ${state.cl.toFixed(1)} L/h`, elimNode.x, elimNode.y + 4);
+      ctx.fillStyle = '#e6f1ff';
+      ctx.fillText(dict.canvasElimNode, elimNode.x, elimNode.y + elimRadius + 14);
+      ctx.restore();
+    }
+
+    function drawCompartmentSphere(ctx, opts) {
+      const { x, y, baseRadius, conc, normConc, primaryColor, label, subLabel, flash, nowSec } = opts;
+      const pulseR = baseRadius + Math.sin(nowSec * 3) * 1.5 + flash * 8;
+      const glowRadius = 12 + normConc * 28 + flash * 16;
+
+      ctx.save();
+
+      // Outer geodesic wireframe rings
+      ctx.beginPath();
+      ctx.ellipse(x, y, pulseR + 9, (pulseR + 9) * 0.42, nowSec * 0.4, 0, Math.PI * 2);
+      ctx.strokeStyle = primaryColor;
+      ctx.globalAlpha = 0.25 + normConc * 0.35;
+      ctx.lineWidth = 1.2;
+      ctx.shadowColor = primaryColor;
+      ctx.shadowBlur = 10;
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.ellipse(x, y, (pulseR + 9) * 0.42, pulseR + 9, -nowSec * 0.3, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.globalAlpha = 1;
+
+      // Radial concentration fill gradient
+      const grad = ctx.createRadialGradient(x - pulseR * 0.25, y - pulseR * 0.25, 4, x, y, pulseR);
+      const fillAlpha = Math.min(0.85, 0.14 + normConc * 0.65);
+      grad.addColorStop(0, hexToRgba(primaryColor, Math.min(0.95, fillAlpha + 0.2)));
+      grad.addColorStop(1, hexToRgba(primaryColor, fillAlpha * 0.35));
+
+      ctx.beginPath();
+      ctx.arc(x, y, pulseR, 0, Math.PI * 2);
+      ctx.fillStyle = grad;
+      ctx.strokeStyle = primaryColor;
+      ctx.lineWidth = 2.5;
+      ctx.shadowColor = primaryColor;
+      ctx.shadowBlur = glowRadius;
+      ctx.fill();
+      ctx.stroke();
+
+      // Concentration Text Readout inside Compartment
+      ctx.shadowBlur = 0;
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '700 13px monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText(`${conc.toFixed(1)}`, x, y + 1);
+
+      ctx.font = '600 9px monospace';
+      ctx.fillStyle = 'rgba(230, 241, 255, 0.85)';
+      ctx.fillText('mg/L', x, y + 13);
+
+      // Compartment Title Above
+      ctx.font = '700 11px monospace';
+      ctx.fillStyle = primaryColor;
+      ctx.fillText(`${label} (${subLabel})`, x, y - pulseR - 14);
+
+      ctx.restore();
+    }
+
+    function hexToRgba(hex, alpha) {
+      const clean = hex.replace('#', '');
+      const bigint = parseInt(clean, 16);
+      const r = (bigint >> 16) & 255;
+      const g = (bigint >> 8) & 255;
+      const b = bigint & 255;
+      return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+    }
+
+    /* ==========================================================================
+       CANVAS 2: CONCENTRATION-TIME CURVE & THERAPEUTIC WINDOW WITH NEON GLOW
+       ========================================================================== */
+    function drawCurveCanvas() {
+      const dict = I18N[state.lang];
+      const w = curveCanvas.clientWidth;
+      const h = curveCanvas.clientHeight;
+      const ctx = curveCtx;
+
+      ctx.clearRect(0, 0, w, h);
+
+      const padLeft = 52;
+      const padRight = 20;
+      const padTop = 26;
+      const padBottom = 34;
+
+      const plotW = Math.max(10, w - padLeft - padRight);
+      const plotH = Math.max(10, h - padTop - padBottom);
+
+      // Dynamic Y-Axis Scale (accommodates MTC and peak concentration)
+      const peakHistory = state.history.reduce((max, pt) => Math.max(max, pt.cp, pt.ct), 0);
+      const yMax = Math.max(state.mtc * 1.35, peakHistory * 1.15, 25);
+
+      // Rolling X-Axis Window (24h window)
+      const windowSpan = state.maxWindowHours;
+      const tEnd = Math.max(windowSpan, state.time);
+      const tStart = Math.max(0, tEnd - windowSpan);
+
+      const mapX = t => padLeft + ((t - tStart) / windowSpan) * plotW;
+      const mapY = c => padTop + plotH - (Math.min(yMax, Math.max(0, c)) / yMax) * plotH;
+
+      const yMtc = mapY(state.mtc);
+      const yMec = mapY(state.mec);
+      const yZero = mapY(0);
+
+      // 1. Shade Toxic Zone (> MTC)
+      ctx.save();
+      ctx.fillStyle = 'rgba(255, 0, 127, 0.08)';
+      ctx.fillRect(padLeft, padTop, plotW, Math.max(0, yMtc - padTop));
+
+      // 2. Shade Therapeutic Window (MEC to MTC)
+      ctx.fillStyle = 'rgba(0, 255, 157, 0.11)';
+      ctx.fillRect(padLeft, yMtc, plotW, Math.max(0, yMec - yMtc));
+
+      // 3. Shade Sub-therapeutic Zone (< MEC)
+      ctx.fillStyle = 'rgba(142, 164, 200, 0.04)';
+      ctx.fillRect(padLeft, yMec, plotW, Math.max(0, yZero - yMec));
+      ctx.restore();
+
+      // 4. Grid Lines & Axes
+      ctx.save();
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.07)';
+      ctx.lineWidth = 1;
+
+      const ySteps = 5;
+      ctx.font = '10px monospace';
+      ctx.fillStyle = '#8ea4c8';
+      ctx.textAlign = 'right';
+      for (let i = 0; i <= ySteps; i++) {
+        const val = (yMax / ySteps) * i;
+        const y = mapY(val);
+        ctx.beginPath();
+        ctx.moveTo(padLeft, y);
+        ctx.lineTo(padLeft + plotW, y);
+        ctx.stroke();
+        ctx.fillText(val.toFixed(0), padLeft - 8, y + 3);
+      }
+
+      // X-Axis Time Ticks (every 4 hours)
+      ctx.textAlign = 'center';
+      const firstTick = Math.ceil(tStart / 4) * 4;
+      for (let t = firstTick; t <= tEnd; t += 4) {
+        const x = mapX(t);
+        ctx.beginPath();
+        ctx.moveTo(x, padTop);
+        ctx.lineTo(x, padTop + plotH);
+        ctx.stroke();
+        ctx.fillText(`${t}h`, x, padTop + plotH + 16);
+      }
+
+      // Axis Titles
+      ctx.save();
+      ctx.translate(14, padTop + plotH / 2);
+      ctx.rotate(-Math.PI / 2);
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#00f3ff';
+      ctx.fillText('mg/L', 0, 0);
+      ctx.restore();
+      ctx.restore();
+
+      // 5. Neon Threshold Lines (MTC & MEC)
+      ctx.save();
+      ctx.setLineDash([5, 5]);
+      ctx.lineWidth = 1.5;
+
+      // MTC Line
+      ctx.strokeStyle = '#ff007f';
+      ctx.shadowColor = '#ff007f';
+      ctx.shadowBlur = 8;
+      ctx.beginPath();
+      ctx.moveTo(padLeft, yMtc);
+      ctx.lineTo(padLeft + plotW, yMtc);
+      ctx.stroke();
+
+      // MEC Line
+      ctx.strokeStyle = '#00ff9d';
+      ctx.shadowColor = '#00ff9d';
+      ctx.shadowBlur = 8;
+      ctx.beginPath();
+      ctx.moveTo(padLeft, yMec);
+      ctx.lineTo(padLeft + plotW, yMec);
+      ctx.stroke();
+
+      // Zone Watermark Labels
+      ctx.setLineDash([]);
+      ctx.shadowBlur = 0;
+      ctx.font = '700 9px monospace';
+      ctx.textAlign = 'right';
+      ctx.fillStyle = 'rgba(255, 0, 127, 0.75)';
+      ctx.fillText(dict.canvasToxicLabel, padLeft + plotW - 6, Math.max(padTop + 11, yMtc - 5));
+
+      ctx.fillStyle = 'rgba(0, 255, 157, 0.8)';
+      ctx.fillText(dict.canvasTherapLabel, padLeft + plotW - 6, Math.min(yZero - 4, yMec - 5));
+      ctx.restore();
+
+      // 6. Plot Concentration Curves (Clipped to Plot Area)
+      if (state.history.length > 1) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(padLeft, padTop, plotW, plotH);
+        ctx.clip();
+
+        // Peripheral Curve Ct(t) if 2-Compartment
+        if (state.compartments === 2) {
+          ctx.beginPath();
+          state.history.forEach((pt, idx) => {
+            const x = mapX(pt.t);
+            const y = mapY(pt.ct);
+            if (idx === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          });
+          ctx.strokeStyle = '#ff007f';
+          ctx.lineWidth = 2.2;
+          ctx.shadowColor = '#ff007f';
+          ctx.shadowBlur = 12;
+          ctx.stroke();
+        }
+
+        // Central Plasma Curve Cp(t)
+        ctx.beginPath();
+        state.history.forEach((pt, idx) => {
+          const x = mapX(pt.t);
+          const y = mapY(pt.cp);
+          if (idx === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        });
+        ctx.strokeStyle = '#00f3ff';
+        ctx.lineWidth = 2.8;
+        ctx.shadowColor = '#00f3ff';
+        ctx.shadowBlur = 16;
+        ctx.stroke();
+
+        // Glowing Current Point Marker
+        const last = state.history[state.history.length - 1];
+        const lx = mapX(last.t);
+        const ly = mapY(last.cp);
+
+        ctx.beginPath();
+        ctx.arc(lx, ly, 4.5, 0, Math.PI * 2);
+        ctx.fillStyle = '#ffffff';
+        ctx.shadowColor = '#00f3ff';
+        ctx.shadowBlur = 18;
+        ctx.fill();
+
+        ctx.restore();
+      }
+    }
+
+    /* ==========================================================================
+       MAIN ANIMATION LOOP
+       ========================================================================== */
+    let lastTimestamp = null;
+
+    function animationLoop(timestamp) {
+      if (lastTimestamp === null) lastTimestamp = timestamp;
+      const realDt = Math.min(0.1, (timestamp - lastTimestamp) / 1000);
+      lastTimestamp = timestamp;
+
+      if (!state.isPaused) {
+        const simDtHours = realDt * state.simSpeed;
+        stepPharmacokinetics(simDtHours);
+        updateParticles(realDt);
+        updateTelemetry();
+      }
+
+      drawCompartmentCanvas(timestamp / 1000);
+      drawCurveCanvas();
+
+      requestAnimationFrame(animationLoop);
+    }
+
+    /* ==========================================================================
+       INTERACTIVE CONTROLS & EVENT LISTENERS
+       ========================================================================== */
+    // Language Buttons
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.lang = btn.getAttribute('data-lang');
+        applyTranslations();
+      });
+    });
+
+    // Didactic Panel Toggle
+    document.getElementById('toggleDidacticBtn').addEventListener('click', () => {
+      document.getElementById('didacticPanel').classList.toggle('collapsed');
+    });
+
+    // Model Selector (1 vs 2 Compartments)
+    document.querySelectorAll('#modelSelector .seg-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#modelSelector .seg-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.compartments = parseInt(btn.getAttribute('data-model'), 10);
+        if (state.compartments === 1) {
+          state.a2 = 0;
+        }
+        updateVisibilityControls();
+        updateTelemetry();
+      });
+    });
+
+    // Route Selector (Bolus, Infusion, Oral)
+    document.querySelectorAll('#routeSelector .seg-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#routeSelector .seg-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.route = btn.getAttribute('data-route');
+        if (state.route !== 'infusion') {
+          state.isInfusing = false;
+        }
+        updateVisibilityControls();
+      });
+    });
+
+    // Primary Administration Button
+    document.getElementById('administerBtn').addEventListener('click', () => {
+      const dict = I18N[state.lang];
+      if (state.route === 'bolus') {
+        // Instantaneous IV Bolus into Central Compartment
+        if (state.history.length === 0) {
+          state.history.push({ t: state.time, cp: state.a1 / state.v1, ct: state.a2 / state.v2 });
+        }
+        state.a1 += state.dose;
+        const newCp = state.a1 / state.v1;
+        if (newCp > state.cMax) state.cMax = newCp;
+        state.history.push({ t: state.time + 0.001, cp: newCp, ct: state.a2 / state.v2 });
+        state.pulseFlashCentral = 1.0;
+        showToast(dict.toastBolus);
+      } else if (state.route === 'oral') {
+        // Oral Dose into GI Absorption Depot
+        state.aGut += state.dose;
+        showToast(dict.toastOral);
+      } else if (state.route === 'infusion') {
+        state.isInfusing = !state.isInfusing;
+        updateAdminButtonLabel();
+        showToast(state.isInfusing ? dict.toastInfusionOn : dict.toastInfusionOff);
+      }
+      updateTelemetry();
+    });
+
+    // Pause / Resume Button
+    document.getElementById('pauseBtn').addEventListener('click', () => {
+      state.isPaused = !state.isPaused;
+      applyTranslations();
+    });
+
+    // Reset Simulation Button
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      resetSimulationState();
+      showToast(I18N[state.lang].toastReset);
+    });
+
+    function resetSimulationState() {
+      state.time = 0;
+      state.aGut = 0;
+      state.a1 = 0;
+      state.a2 = 0;
+      state.cMax = 0;
+      state.auc = 0;
+      state.isInfusing = false;
+      state.history = [{ t: 0, cp: 0, ct: 0 }];
+      state.particles = [];
+      updateAdminButtonLabel();
+      updateTelemetry();
+    }
+
+    // Parameter Sliders Binding
+    function bindSlider(sliderId, valId, stateKey, unit, decimals = 0) {
+      const slider = document.getElementById(sliderId);
+      const valEl = document.getElementById(valId);
+
+      const sync = () => {
+        const num = parseFloat(slider.value);
+        state[stateKey] = num;
+        valEl.textContent = `${num.toFixed(decimals)} ${unit}`;
+        updateTelemetry();
+      };
+
+      slider.addEventListener('input', sync);
+      return sync;
+    }
+
+    const syncDose = bindSlider('doseSlider', 'doseVal', 'dose', 'mg', 0);
+    const syncInf = bindSlider('infusionSlider', 'infusionVal', 'infusionRate', 'mg/h', 0);
+    const syncKa = bindSlider('kaSlider', 'kaVal', 'ka', 'h⁻¹', 2);
+    const syncV1 = bindSlider('v1Slider', 'v1Val', 'v1', 'L', 0);
+    const syncCl = bindSlider('clSlider', 'clVal', 'cl', 'L/h', 1);
+    const syncQ = bindSlider('qSlider', 'qVal', 'q', 'L/h', 1);
+    const syncV2 = bindSlider('v2Slider', 'v2Val', 'v2', 'L', 0);
+    const syncMec = bindSlider('mecSlider', 'mecVal', 'mec', 'mg/L', 1);
+    const syncMtc = bindSlider('mtcSlider', 'mtcVal', 'mtc', 'mg/L', 1);
+    const syncSpeed = bindSlider('speedSlider', 'speedVal', 'simSpeed', 'h/s', 1);
+
+    function syncAllSlidersFromState() {
+      document.getElementById('doseSlider').value = state.dose; syncDose();
+      document.getElementById('infusionSlider').value = state.infusionRate; syncInf();
+      document.getElementById('kaSlider').value = state.ka; syncKa();
+      document.getElementById('v1Slider').value = state.v1; syncV1();
+      document.getElementById('clSlider').value = state.cl; syncCl();
+      document.getElementById('qSlider').value = state.q; syncQ();
+      document.getElementById('v2Slider').value = state.v2; syncV2();
+      document.getElementById('mecSlider').value = state.mec; syncMec();
+      document.getElementById('mtcSlider').value = state.mtc; syncMtc();
+    }
+
+    // Clinical Drug Presets
+    const CLINICAL_PRESETS = {
+      gentamicin: {
+        compartments: 1,
+        route: 'bolus',
+        dose: 320,
+        v1: 18,
+        cl: 4.5,
+        mec: 4.0,
+        mtc: 12.0,
+        autoInject: true
+      },
+      vancomycin: {
+        compartments: 2,
+        route: 'infusion',
+        infusionRate: 100,
+        v1: 20,
+        cl: 5.0,
+        q: 10.0,
+        v2: 45,
+        mec: 15.0,
+        mtc: 25.0,
+        autoInject: true
+      },
+      diazepam: {
+        compartments: 2,
+        route: 'bolus',
+        dose: 400,
+        v1: 14,
+        cl: 1.8,
+        q: 18.0,
+        v2: 85,
+        mec: 6.0,
+        mtc: 20.0,
+        autoInject: true
+      },
+      amoxicillin: {
+        compartments: 1,
+        route: 'oral',
+        dose: 750,
+        ka: 1.5,
+        v1: 24,
+        cl: 8.5,
+        mec: 5.0,
+        mtc: 28.0,
+        autoInject: true
+      }
+    };
+
+    document.querySelectorAll('.preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-preset');
+        const preset = CLINICAL_PRESETS[key];
+        if (!preset) return;
+
+        resetSimulationState();
+
+        state.compartments = preset.compartments;
+        state.route = preset.route;
+        if (preset.dose !== undefined) state.dose = preset.dose;
+        if (preset.infusionRate !== undefined) state.infusionRate = preset.infusionRate;
+        if (preset.ka !== undefined) state.ka = preset.ka;
+        state.v1 = preset.v1;
+        state.cl = preset.cl;
+        if (preset.q !== undefined) state.q = preset.q;
+        if (preset.v2 !== undefined) state.v2 = preset.v2;
+        state.mec = preset.mec;
+        state.mtc = preset.mtc;
+
+        // Sync UI tabs
+        document.querySelectorAll('#modelSelector .seg-btn').forEach(b => {
+          b.classList.toggle('active', parseInt(b.getAttribute('data-model'), 10) === state.compartments);
+        });
+        document.querySelectorAll('#routeSelector .seg-btn').forEach(b => {
+          b.classList.toggle('active', b.getAttribute('data-route') === state.route);
+        });
+
+        syncAllSlidersFromState();
+        updateVisibilityControls();
+
+        if (preset.autoInject) {
+          document.getElementById('administerBtn').click();
+        }
+
+        const presetTitle = btn.querySelector('.preset-name').textContent;
+        showToast(`${I18N[state.lang].toastPreset}${presetTitle}`);
+      });
+    });
+
+    /* ==========================================================================
+       INITIALIZATION ON WINDOW LOAD
+       ========================================================================== */
+    window.onload = function () {
+      resizeCanvases();
+      syncAllSlidersFromState();
+      updateVisibilityControls();
+      resetSimulationState();
+      applyTranslations();
+      requestAnimationFrame(animationLoop);
+    };
+  </script>
+</body>
+</html>
