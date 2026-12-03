@@ -1,4 +1,8 @@
 # 🧬 Pharmacokinetics-Compartment-Lab
+
+Live Demo: https://amurlaniakea.github.io/Pharmacokinetics-Compartment-Lab/
+
+Topics: `pharmacokinetics`, `pharmacology`, `nursing-education`, `clinical-practice`, `canvas-simulation`
 ### Enfermería, Farmacología y Práctica Clínica · Modelos de Distribución de Fármacos
 
 ![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero%20(Vanilla%20HTML5%2FCSS3%2FJS)-00f3ff?style=for-the-badge)
