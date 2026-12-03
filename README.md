@@ -34,16 +34,6 @@
 
 ---
 
-## 🚀 Despliegue en GitHub Pages
-
-1. Crea un nuevo repositorio en GitHub llamado **`Pharmacokinetics-Compartment-Lab`**.
-2. Sube los archivos `index.html` y `README.md` a la rama `main`.
-3. Ve a **Settings → Pages** en tu repositorio.
-4. En **Source**, selecciona `Deploy from a branch`, elige la rama `main` y la carpeta `/ (root)`, y pulsa **Save**.
-5. En menos de un minuto tu simulador estará publicado y accesible desde cualquier navegador o aula virtual.
-
----
-
 ## 📐 Ecuaciones Farmacocinéticas Implementadas
 
 $$\frac{dA_{\text{gut}}}{dt} = -k_a \cdot A_{\text{gut}}$$
