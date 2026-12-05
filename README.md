@@ -5,6 +5,7 @@
 ![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero%20(Vanilla%20HTML5%2FCSS3%2FJS)-00f3ff?style=for-the-badge)
 ![Languages](https://img.shields.io/badge/i18n-ES%20%7C%20FR%20%7C%20EN-00ff9d?style=for-the-badge)
 ![GitHub Pages Ready](https://img.shields.io/badge/GitHub%20Pages-Ready-ff007f?style=for-the-badge)
+![License](https://img.shields.io/badge/License-AGPL--3.0--or--later-00f3ff?style=for-the-badge)
 
 **Demo en vivo / Live Demo / Démo en direct:** https://amurlaniakea.github.io/Pharmacokinetics-Compartment-Lab/
 
@@ -43,3 +44,36 @@ $$\frac{dA_1}{dt} = R_0 + k_a \cdot A_{\text{gut}} - k_{el} \cdot A_1 - k_{12} \
 $$\frac{dA_2}{dt} = k_{12} \cdot A_1 - k_{21} \cdot A_2$$
 
 $$t_{1/2} = \frac{\ln(2)}{k_{el}} = \frac{0.693 \cdot V_1}{CL}$$
+
+---
+
+## 🚀 Uso
+
+El simulador es **autocontenido** (cero dependencias externas): no requiere instalación.
+
+1. **Demo en vivo:** abre <https://amurlaniakea.github.io/Pharmacokinetics-Compartment-Lab/> en cualquier navegador moderno.
+2. **Local:** clona el repositorio y abre `index.html` directamente en el navegador.
+
+Para verificar la integridad del repositorio (requiere Node.js ≥ 18):
+
+```bash
+node --test
+```
+
+---
+
+## 📄 Licencia
+
+Distribuido bajo la **GNU Affero General Public License v3.0 o posterior** (`AGPL-3.0-or-later`). Ver el archivo [LICENSE](LICENSE) para el texto íntegro de la licencia.
+
+Copyright (C) 2026 Pedro Sordo Martínez <amurlaniakea@gmail.com>
+
+Al servirse como sitio estático público vía GitHub Pages, el código fuente está siempre disponible en el repositorio, en cumplimiento de la §13 (*Remote Network Interaction*) de la AGPL-3.0. El software se distribuye sin ninguna garantía; su uso es exclusivamente docente y no constituye consejo médico ni pauta de dosificación.
+
+---
+
+## 📧 Contacto
+
+- **Autor**: Pedro Sordo Martínez
+- **e-mail**: amurlaniakea@gmail.com
+- **Hugging Face**: [MagoPredator](https://huggingface.co/MagoPredator)
